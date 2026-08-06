@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, ChevronDown, BookOpen } from 'lucide-react';
 import { books, categories } from '../data/books';
 import BookCard from '../components/BookCard';
+import CategoryIcon from '../components/CategoryIcon';
 
 const PRICE_RANGES = [
   { label: 'All Prices', min: 0, max: Infinity },
@@ -254,7 +255,10 @@ function FilterPanel({
               onClick={() => setSelectedCategory(cat.id)}
               className={`w-full text-left text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center justify-between ${selectedCategory === cat.id ? 'bg-primary-100 text-primary-700 font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
             >
-              <span>{cat.icon} {cat.name}</span>
+              <span className="flex items-center gap-2">
+                <CategoryIcon name={cat.icon} size={14} className={selectedCategory === cat.id ? 'text-primary-600' : 'text-gray-400'} />
+                {cat.name}
+              </span>
               <span className="text-xs text-gray-400">{cat.count}</span>
             </button>
           ))}
