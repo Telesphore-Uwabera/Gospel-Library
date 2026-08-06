@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { categories, books } from '../data/books';
+import CategoryIcon from '../components/CategoryIcon';
 
 export default function Categories() {
   return (
@@ -36,8 +37,10 @@ export default function Categories() {
                 </div>
                 <div className="p-5 flex items-center justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xl">{cat.icon}</span>
+                    <div className="flex items-center gap-2.5 mb-1">
+                      <div className="w-8 h-8 rounded-lg bg-primary-100 group-hover:bg-primary-600 transition-colors flex items-center justify-center flex-shrink-0">
+                        <CategoryIcon name={cat.icon} size={16} className="text-primary-600 group-hover:text-white transition-colors" />
+                      </div>
                       <h3 className="font-bold text-primary-800 group-hover:text-primary-600 transition-colors">{cat.name}</h3>
                     </div>
                     <p className="text-sm text-gray-400">{cat.count} books available</p>

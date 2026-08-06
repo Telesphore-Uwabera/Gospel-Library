@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -51,7 +52,9 @@ export default function App() {
               <Layout>
                 <div className="min-h-screen flex items-center justify-center text-center px-4">
                   <div>
-                    <div className="text-7xl mb-4">📚</div>
+                    <div className="w-24 h-24 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <BookOpen size={44} className="text-primary-300" />
+                    </div>
                     <h1 className="font-serif text-4xl font-bold text-primary-800 mb-2">Page Not Found</h1>
                     <p className="text-gray-500 mb-6">The page you're looking for doesn't exist.</p>
                     <a href="/" className="bg-primary-700 text-white font-bold px-8 py-3.5 rounded-full hover:bg-primary-800 transition-colors inline-block">

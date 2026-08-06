@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Search, ArrowRight, Download, Shield, Star, ChevronRight, Mail,
+  BookOpen, ShoppingCart, CreditCard, Inbox, CheckCircle2,
 } from 'lucide-react';
+import CategoryIcon from '../components/CategoryIcon';
 import { books, categories, testimonials } from '../data/books';
 import BookCard from '../components/BookCard';
 import StarRating from '../components/StarRating';
@@ -140,14 +142,14 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { step: '01', icon: '🔍', title: 'Browse', desc: 'Explore hundreds of Christian books by category or title' },
-              { step: '02', icon: '🛒', title: 'Add to Cart', desc: 'Select your books and proceed to checkout' },
-              { step: '03', icon: '💳', title: 'Pay Securely', desc: 'Use MTN MoMo, Airtel, Visa, or PayPal' },
-              { step: '04', icon: '📥', title: 'Download', desc: 'Receive your PDF instantly and access it anytime' },
+              { step: '01', icon: <BookOpen size={28} className="text-primary-600 group-hover:text-white transition-colors" />, title: 'Browse', desc: 'Explore hundreds of Christian books by category or title' },
+              { step: '02', icon: <ShoppingCart size={28} className="text-primary-600 group-hover:text-white transition-colors" />, title: 'Add to Cart', desc: 'Select your books and proceed to checkout' },
+              { step: '03', icon: <CreditCard size={28} className="text-primary-600 group-hover:text-white transition-colors" />, title: 'Pay Securely', desc: 'Use MTN MoMo, Airtel, Visa, or PayPal' },
+              { step: '04', icon: <Inbox size={28} className="text-primary-600 group-hover:text-white transition-colors" />, title: 'Download', desc: 'Receive your PDF instantly and access it anytime' },
             ].map(({ step, icon, title, desc }) => (
               <div key={step} className="text-center group">
-                <div className="relative mx-auto mb-4 w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-primary-600 transition-colors">
-                  <span>{icon}</span>
+                <div className="relative mx-auto mb-4 w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-600 transition-colors">
+                  {icon}
                   <span className="absolute -top-2 -right-2 bg-gold-500 text-primary-900 text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full">
                     {step}
                   </span>
@@ -179,7 +181,9 @@ export default function Home() {
                 to={`/books?category=${cat.id}`}
                 className="group bg-white border border-gray-100 hover:border-primary-200 hover:bg-primary-50 rounded-xl p-4 text-center transition-all hover:shadow-md"
               >
-                <div className="text-2xl mb-2">{cat.icon}</div>
+                <div className="flex items-center justify-center w-10 h-10 mb-2 mx-auto bg-primary-100 rounded-xl group-hover:bg-primary-600 transition-colors">
+                  <CategoryIcon name={cat.icon} size={20} className="text-primary-600 group-hover:text-white transition-colors" />
+                </div>
                 <p className="text-sm font-semibold text-primary-800 group-hover:text-primary-600 transition-colors leading-snug">
                   {cat.name}
                 </p>
@@ -321,8 +325,8 @@ export default function Home() {
             Subscribe to our newsletter and be the first to know about new releases, featured books, and exclusive discounts.
           </p>
           {subscribed ? (
-            <div className="bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-gold-300 font-semibold">
-              ✓ You're subscribed! Welcome to the community.
+            <div className="bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-gold-300 font-semibold flex items-center justify-center gap-2">
+              <CheckCircle2 size={18} /> You're subscribed! Welcome to the community.
             </div>
           ) : (
             <form onSubmit={handleSubscribe} className="flex gap-2 max-w-md mx-auto">

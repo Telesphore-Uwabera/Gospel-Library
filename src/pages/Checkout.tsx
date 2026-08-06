@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, Lock, CheckCircle, Download } from 'lucide-react';
+import { ChevronRight, Lock, CheckCircle, Download, Smartphone, Phone, CreditCard, Wallet, Mail as MailIcon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/format';
@@ -162,8 +162,9 @@ export default function Checkout() {
                     />
                   </div>
                 </div>
-                <p className="text-xs text-gray-400 mt-3">
-                  📧 Your download links will be sent to this email address.
+                <p className="text-xs text-gray-400 mt-3 flex items-center gap-1.5">
+                  <MailIcon size={13} className="text-primary-400" />
+                  Your download links will be sent to this email address.
                 </p>
               </div>
 
@@ -173,11 +174,11 @@ export default function Checkout() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {(
                     [
-                      { id: 'mtn', label: 'MTN MoMo', icon: '📱', color: 'from-yellow-400 to-yellow-500' },
-                      { id: 'airtel', label: 'Airtel Money', icon: '📲', color: 'from-red-400 to-red-500' },
-                      { id: 'card', label: 'Visa/MC', icon: '💳', color: 'from-blue-500 to-blue-600' },
-                      { id: 'paypal', label: 'PayPal', icon: '🅿️', color: 'from-blue-400 to-indigo-500' },
-                    ] as { id: PaymentMethod; label: string; icon: string; color: string }[]
+                      { id: 'mtn',    label: 'MTN MoMo',    icon: <Smartphone size={22} />, color: 'from-yellow-400 to-yellow-500' },
+                      { id: 'airtel', label: 'Airtel Money', icon: <Phone size={22} />,       color: 'from-red-400 to-red-500' },
+                      { id: 'card',   label: 'Visa/MC',      icon: <CreditCard size={22} />,  color: 'from-blue-500 to-blue-600' },
+                      { id: 'paypal', label: 'PayPal',       icon: <Wallet size={22} />,      color: 'from-blue-400 to-indigo-500' },
+                    ] as { id: PaymentMethod; label: string; icon: React.ReactNode; color: string }[]
                   ).map(({ id, label, icon, color }) => (
                     <button
                       key={id}
@@ -194,7 +195,9 @@ export default function Checkout() {
                           <CheckCircle size={10} className="text-white" />
                         </div>
                       )}
-                      <span className="text-2xl mb-1">{icon}</span>
+                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-white mb-1.5`}>
+                        {icon}
+                      </div>
                       <span className="text-xs font-semibold text-gray-700">{label}</span>
                     </button>
                   ))}
@@ -239,7 +242,7 @@ export default function Checkout() {
                     <div className="text-center py-4">
                       <p className="text-sm text-gray-600 mb-3">You will be redirected to PayPal to complete your payment.</p>
                       <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
-                        🅿️ Pay with PayPal
+                        <Wallet size={16} /> Pay with PayPal
                       </div>
                     </div>
                   )}

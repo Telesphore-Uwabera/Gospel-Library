@@ -1,16 +1,16 @@
 import type { Book, Category, Testimonial } from '../types';
 
 export const categories: Category[] = [
-  { id: 'christian-living', name: 'Christian Living', icon: '✝️', count: 24 },
-  { id: 'evangelism', name: 'Evangelism', icon: '📢', count: 18 },
-  { id: 'leadership', name: 'Leadership', icon: '👑', count: 15 },
-  { id: 'prayer', name: 'Prayer', icon: '🙏', count: 20 },
-  { id: 'marriage', name: 'Marriage & Family', icon: '💒', count: 12 },
-  { id: 'youth', name: 'Youth', icon: '⚡', count: 10 },
-  { id: 'children', name: "Children's Books", icon: '🌟', count: 8 },
-  { id: 'devotionals', name: 'Devotionals', icon: '📖', count: 22 },
-  { id: 'theology', name: 'Theology', icon: '⛪', count: 16 },
-  { id: 'bible-study', name: 'Bible Study', icon: '📚', count: 30 },
+  { id: 'christian-living', name: 'Christian Living', icon: 'Cross', count: 24 },
+  { id: 'evangelism', name: 'Evangelism', icon: 'Megaphone', count: 18 },
+  { id: 'leadership', name: 'Leadership', icon: 'Crown', count: 15 },
+  { id: 'prayer', name: 'Prayer', icon: 'Hands', count: 20 },
+  { id: 'marriage', name: 'Marriage & Family', icon: 'Heart', count: 12 },
+  { id: 'youth', name: 'Youth', icon: 'Zap', count: 10 },
+  { id: 'children', name: "Children's Books", icon: 'Star', count: 8 },
+  { id: 'devotionals', name: 'Devotionals', icon: 'BookOpen', count: 22 },
+  { id: 'theology', name: 'Theology', icon: 'Church', count: 16 },
+  { id: 'bible-study', name: 'Bible Study', icon: 'BookMarked', count: 30 },
 ];
 
 export const books: Book[] = [

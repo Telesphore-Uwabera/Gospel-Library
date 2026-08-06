@@ -39,7 +39,9 @@ export default function Orders() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {purchasedBooks.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-100 p-16 text-center">
-            <div className="text-5xl mb-4">🧾</div>
+            <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-5">
+              <Receipt size={36} className="text-primary-300" />
+            </div>
             <h3 className="font-serif text-xl font-bold text-primary-800 mb-2">No orders yet</h3>
             <p className="text-gray-500 mb-6">Your purchase history will appear here.</p>
             <Link to="/books" className="bg-primary-700 text-white font-bold px-6 py-3 rounded-full inline-flex items-center gap-2">

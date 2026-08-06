@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Download, BookOpen, Library as LibraryIcon, ArrowRight } from 'lucide-react';
+import { Download, BookOpen, Library as LibraryIcon, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { books } from '../data/books';
 import { formatDate } from '../utils/format';
@@ -49,7 +49,9 @@ export default function Library() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {purchasedBooks.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
-            <div className="text-5xl mb-4">📚</div>
+            <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-5">
+              <BookOpen size={36} className="text-primary-300" />
+            </div>
             <h3 className="font-serif text-xl font-bold text-primary-800 mb-2">Your library is empty</h3>
             <p className="text-gray-500 mb-6">Purchase your first book to start your digital collection.</p>
             <Link
@@ -108,10 +110,10 @@ export default function Library() {
                 About Your Downloads
               </h3>
               <ul className="text-sm text-primary-700 space-y-1">
-                <li>✓ All purchases are tied to your account for lifetime access</li>
-                <li>✓ Download links are generated securely and expire after 24 hours</li>
-                <li>✓ You can re-download any book from this page anytime</li>
-                <li>✓ Contact support if you have any download issues</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary-500 flex-shrink-0" /> All purchases are tied to your account for lifetime access</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary-500 flex-shrink-0" /> Download links are generated securely and expire after 24 hours</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary-500 flex-shrink-0" /> You can re-download any book from this page anytime</li>
+                <li className="flex items-center gap-2"><CheckCircle2 size={14} className="text-primary-500 flex-shrink-0" /> Contact support if you have any download issues</li>
               </ul>
             </div>
           </>

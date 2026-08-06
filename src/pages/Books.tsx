@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X, ChevronDown } from 'lucide-react';
+import { Search, SlidersHorizontal, X, ChevronDown, BookOpen } from 'lucide-react';
 import { books, categories } from '../data/books';
 import BookCard from '../components/BookCard';
 
@@ -157,7 +157,9 @@ export default function Books() {
 
             {filtered.length === 0 ? (
               <div className="text-center py-20">
-                <div className="text-5xl mb-4">📚</div>
+                <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                  <BookOpen size={36} className="text-primary-300" />
+                </div>
                 <h3 className="text-xl font-semibold text-primary-800 mb-2">No books found</h3>
                 <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
                 <button onClick={clearFilters} className="bg-primary-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-primary-700 transition-colors">
@@ -307,7 +309,7 @@ function FilterPanel({
               onClick={() => setMinRating(r)}
               className={`w-full text-left text-sm px-3 py-1.5 rounded-lg transition-colors ${minRating === r ? 'bg-primary-100 text-primary-700 font-semibold' : 'hover:bg-gray-100 text-gray-700'}`}
             >
-              {r === 0 ? 'All Ratings' : `${r}+ ★`}
+              {r === 0 ? 'All Ratings' : `${r}+ stars`}
             </button>
           ))}
         </div>

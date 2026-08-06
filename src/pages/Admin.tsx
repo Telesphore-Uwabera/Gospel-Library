@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   BarChart2, BookOpen, Users, ShoppingBag, Upload, Edit2,
-  Trash2, TrendingUp, DollarSign, Download, Eye,
+  Trash2, TrendingUp, DollarSign, Download, Eye, Star,
 } from 'lucide-react';
 import { books } from '../data/books';
 import { formatPrice } from '../utils/format';
@@ -167,7 +167,10 @@ export default function Admin() {
                           <td className="px-4 py-4 font-medium text-primary-700">{formatPrice(book.price)}</td>
                           <td className="px-4 py-4 text-gray-600">{book.reviewCount}</td>
                           <td className="px-4 py-4">
-                            <span className="text-gold-600 font-semibold">★ {book.rating}</span>
+                            <span className="flex items-center gap-1 text-gold-600 font-semibold">
+                              <Star size={13} className="fill-gold-500 text-gold-500" />
+                              {book.rating}
+                            </span>
                           </td>
                           <td className="px-6 py-4">
                             <div className="flex items-center justify-end gap-2">

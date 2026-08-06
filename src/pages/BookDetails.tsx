@@ -24,7 +24,9 @@ export default function BookDetails() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="text-6xl mb-4">📚</div>
+          <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-5">
+            <BookOpen size={36} className="text-primary-300" />
+          </div>
           <h2 className="text-2xl font-bold text-primary-800 mb-2">Book not found</h2>
           <Link to="/books" className="text-primary-600 hover:underline">Back to Books</Link>
         </div>
@@ -185,9 +187,9 @@ export default function BookDetails() {
                 )}
 
                 <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-400">
-                  <span>✓ Instant PDF delivery</span>
-                  <span>✓ Lifetime access</span>
-                  <span>✓ Secure payment</span>
+                  <span className="flex items-center gap-1"><Check size={11} className="text-green-500" /> Instant PDF delivery</span>
+                  <span className="flex items-center gap-1"><Check size={11} className="text-green-500" /> Lifetime access</span>
+                  <span className="flex items-center gap-1"><Check size={11} className="text-green-500" /> Secure payment</span>
                 </div>
 
                 {/* Payment methods */}
